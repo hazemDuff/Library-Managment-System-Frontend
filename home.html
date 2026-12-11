@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | Library System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <h1 id="welcome">Welcome</h1>
+  <p class="muted">Manage your account</p>
+
+  <div class="grid">
+    <form id="nameForm" class="card" novalidate>
+      <h2>Change name</h2>
+      <div class="field">
+        <label for="newName">Full name</label>
+        <input type="text" id="newName" />
+        <span id="nameMsg"></span>
+      </div>
+      <button type="submit">Save name</button>
+    </form>
+
+    <form id="passwordForm" class="card" novalidate>
+      <h2>Change password</h2>
+      <div class="field">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" />
+      </div>
+      <div class="field">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" />
+        <span id="passwordMsg"></span>
+      </div>
+      <button type="submit">Change password</button>
+    </form>
+
+    <div class="card">
+      <h2>Log out</h2>
+      <button type="button" id="logoutBtn" class="danger">Log out</button>
+      <span id="logoutMsg"></span>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="nav.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
