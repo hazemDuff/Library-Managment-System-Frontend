@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Requests | Library System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <h1>My requests</h1>
+  <p class="muted">Your borrow requests and what happened to them.</p>
+
+  <span id="requestMsg"></span>
+
+  <div style="overflow-x: auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Book</th>
+          <th>Status</th>
+          <th>Requested</th>
+          <th>Due date</th>
+          <th>Returned</th>
+        </tr>
+      </thead>
+      <tbody id="requestRows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="nav.js"></script>
+<script src="requests.js"></script>
+</body>
+</html>
