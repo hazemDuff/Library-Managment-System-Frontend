@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Library System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <h1>Admin</h1>
+  <p class="muted">Manage books and borrow requests.</p>
+
+  <div class="tabs">
+    <button type="button" class="active" data-tab="books">Books</button>
+    <button type="button" data-tab="requests">Requests</button>
+    <button type="button" data-tab="overdue">Overdue</button>
+  </div>
+
+  <section id="tab-books">
+    <form id="bookForm" class="card" style="margin-bottom: 24px;" novalidate>
+      <h2 id="formTitle">Add a book</h2>
+
+      <div class="field">
+        <label for="titleInput">Title</label>
+        <input type="text" id="titleInput" />
+      </div>
+
+      <div class="field">
+        <label for="authorInput">Author</label>
+        <input type="text" id="authorInput" />
+      </div>
+
+      <div class="field">
+        <label for="categoryInput">Category</label>
+        <input type="text" id="categoryInput" />
+      </div>
+
+      <div class="field">
+        <label for="descriptionInput">Description</label>
+        <textarea id="descriptionInput" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="copiesInput">Total copies</label>
+        <input type="number" id="copiesInput" min="1" max="1000" />
+        <span id="bookFormMsg"></span>
+      </div>
+
+      <button type="submit" id="saveBtn">Add book</button>
+      <button type="button" id="cancelBtn" class="secondary" style="margin-top: 8px; width: 100%;" hidden>Cancel edit</button>
+    </form>
+
+    <span id="booksMsg"></span>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Title</th><th>Author</th><th>Category</th><th>Available</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="bookRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-requests" hidden>
+    <div class="toolbar">
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="returned">Returned</option>
+      </select>
+    </div>
+
+    <span id="requestsMsg"></span>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>User</th><th>Book</th><th>Status</th><th>Requested</th><th>Due date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="requestRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-overdue" hidden>
+    <span id="overdueMsg"></span>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>User</th><th>Book</th><th>Due date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="overdueRows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="nav.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
