@@ -17,6 +17,7 @@
     <button type="button" class="active" data-tab="books">Books</button>
     <button type="button" data-tab="requests">Requests</button>
     <button type="button" data-tab="overdue">Overdue</button>
+    <button type="button" data-tab="users">Users</button>
   </div>
 
   <section id="tab-books">
@@ -97,10 +98,23 @@
       </table>
     </div>
   </section>
+
+  <section id="tab-users" hidden>
+    <span id="usersMsg"></span>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <script src="config.js"></script>
 <script src="nav.js"></script>
 <script src="admin.js"></script>
+<script src="adminUsers.js"></script>
 </body>
 </html>
