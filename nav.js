@@ -1,4 +1,5 @@
 let currentUser = null;
+let knownStatuses = null;
 
 // Small pop-up in the corner
 function showToast(text) {
@@ -9,27 +10,39 @@ function showToast(text) {
   setTimeout(() => toast.remove(), 4000);
 }
 
-// Live notices: the back end pushes a message when an admin decides on your request
-function startLiveNotices() {
-  const socket = new WebSocket(WS_URL);
-
-  socket.onmessage = (event) => {
-    let notice;
+// Every 15 seconds ask the back end for my requests and compare with last time
+function startPolling() {
+  setInterval(async () => {
     try {
-      notice = JSON.parse(event.data);
+      const { res, data } = await api('/borrow/my');
+      if (!res.ok) {
+        return;
+      }
+
+      const current = {};
+      data.data.forEach((request) => {
+        current[request.id] = request.status;
+      });
+
+      if (knownStatuses) {
+        Object.keys(current).forEach((id) => {
+          if (knownStatuses[id] && knownStatuses[id] !== current[id]) {
+            const words = {
+              approved: 'Your request was approved',
+              rejected: 'Your request was rejected',
+              returned: 'Your book was marked as returned'
+            };
+            showToast(words[current[id]] || 'Library update');
+            document.dispatchEvent(new CustomEvent('liveNotice'));
+          }
+        });
+      }
+
+      knownStatuses = current;
     } catch (err) {
-      return;
+      // try again in 15 seconds
     }
-
-    const words = {
-      REQUEST_APPROVED: 'Your request was approved',
-      REQUEST_REJECTED: 'Your request was rejected',
-      REQUEST_RETURNED: 'Your book was marked as returned'
-    };
-
-    showToast(words[notice.event] || 'Library update');
-    document.dispatchEvent(new CustomEvent('liveNotice', { detail: notice }));
-  };
+  }, 15000);
 }
 
 // Draw the bar: the links depend on who is logged in
@@ -72,7 +85,7 @@ const userReady = (async () => {
   buildNav();
 
   if (currentUser) {
-    startLiveNotices();
+    startPolling();
   }
 
   return currentUser;

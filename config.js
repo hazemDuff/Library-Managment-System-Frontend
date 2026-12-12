@@ -3,7 +3,6 @@
 // Page at http://localhost:5500  ->  API at http://localhost:3000
 const HOST = window.location.hostname || '127.0.0.1';
 const API = `http://${HOST}:3000`;
-const WS_URL = `ws://${HOST}:3000`;
 
 // Turn text into safe text before it goes into innerHTML (stops injected scripts)
 function esc(value) {
